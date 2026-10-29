@@ -20,6 +20,8 @@ COPY ./cms-assets.py /openedx/edx-platform/cms/envs/prod/assets.py
 RUN touch /openedx/edx-platform/lms/envs/prod/__init__.py
 RUN touch /openedx/edx-platform/cms/envs/prod/__init__.py
 
+COPY ./patches/02_html5_video.js /openedx/edx-platform/common/lib/xmodule/xmodule/js/src/video/02_html5_video.js
+
 # Build static assets
 RUN openedx-assets xmodule
 RUN openedx-assets npm
